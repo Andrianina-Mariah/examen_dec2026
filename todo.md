@@ -56,9 +56,9 @@ Le TP demande que `/devis` refuse les demandes invalides (R1, R3, R4) et les bun
 D’après le journal 3929, ces tâches ont déjà été commencées ou réalisées :
 
 - [ ] Compléter dans `NOTES.md` le tableau des quatre chevauchements et répondre à la question 1.
-- [x] Créer `src/Availability.php` et implémenter `compterConflits(...)` avec une seule requête SQL et des paramètres liés.
-- [x] Compter les réservations `CONFIRMEE` et les fermetures du bungalow ; ignorer une réservation si `$ignorerId` est fourni.
-- [x] Implémenter `estLibre(...)`, vrai uniquement si le nombre de conflits vaut zéro.
+- [X] Créer `src/Availability.php` et implémenter `compterConflits(...)` avec une seule requête SQL et des paramètres liés.
+- [X] Compter les réservations `CONFIRMEE` et les fermetures du bungalow ; ignorer une réservation si `$ignorerId` est fourni.
+- [X] Implémenter `estLibre(...)`, vrai uniquement si le nombre de conflits vaut zéro.
 - [ ] Tester dans l’application les cas du niveau 1 indiqués dans `tp-etudiant.md` : Ylang `14→16`, `13→15`, `12→16`, `16→18` et Vanille `2→4 mars`, `27 février→1er mars`, `8→10 mars`.
 - [ ] Répondre à la question 2 dans `NOTES.md` et noter au moins un cas limite.
 - [ ] Vérifier les essais du TP, puis inscrire le vrai hash du commit dans le journal.
@@ -69,16 +69,16 @@ Règle : deux périodes se chevauchent si `arrivee1 < depart2` **et** `arrivee2 
 
 D’après le journal 4190 :
 
-- [ ] Créer `src/StayValidator.php`.
-- [ ] Implémenter `verifierDates` : date valide, format strict, arrivée non passée, départ après arrivée.
-- [ ] Implémenter `verifierDuree` : maximum 30 nuits.
-- [ ] Implémenter `verifierAdultes` : au moins un adulte.
-- [ ] Implémenter `verifierCapacite` : adultes + `ceil(enfants / 2)` ne dépasse pas la capacité.
-- [ ] Implémenter `verifier` : bungalow obligatoire ; date invalide = seule erreur ; sinon cumuler durée, adultes et capacité.
-- [ ] Tester les huit premiers cas du TP.
-- [ ] Préparer la zone `/devis` dans `public/index.php` et afficher les erreurs ou « demande acceptable ».
-- [ ] Vérifier le cas `2027-02-30` avec `curl`, car un champ HTML date peut empêcher la saisie.
-- [ ] Vérifier les essais du TP et inscrire le vrai hash du commit dans le journal.
+- [X] Créer `src/StayValidator.php`.
+- [X] Implémenter `verifierDates` : date valide, format strict, arrivée non passée, départ après arrivée.
+- [X] Implémenter `verifierDuree` : maximum 30 nuits.
+- [X] Implémenter `verifierAdultes` : au moins un adulte.
+- [X] Implémenter `verifierCapacite` : adultes + `ceil(enfants / 2)` ne dépasse pas la capacité.
+- [X] Implémenter `verifier` : bungalow obligatoire ; date invalide = seule erreur ; sinon cumuler durée, adultes et capacité.
+- [X] Tester les huit premiers cas du TP.
+- [X] Préparer la zone `/devis` dans `public/index.php` et afficher les erreurs ou « demande acceptable ».
+- [X] Vérifier le cas `2027-02-30` avec `curl`, car un champ HTML date peut empêcher la saisie.
+- [X] Vérifier les essais du TP et inscrire le vrai hash du commit dans le journal.
 
 ### 2.3 Assemblage du niveau 1 — à faire ensemble
 
@@ -114,12 +114,12 @@ D’après le journal 4190 :
 
 D’après le journal 3929 :
 
-- [ ] Créer `src/Discounts.php` et implémenter les remises longue durée et fidélité.
-- [ ] Compter les séjours terminés : statut `CONFIRMEE`, départ ≤ date du jour, courriel sans tenir compte de la casse ni des espaces.
-- [ ] Choisir la remise la plus forte ; en cas d’égalité, choisir la longue durée ; fidélité à 0 % en haute saison.
-- [ ] Créer `src/Fees.php`.
-- [ ] Implémenter la taxe : `2 000 × adultes × min(nuits, 7)`.
-- [ ] Implémenter l’acompte : 30 % du net au millier supérieur, plafonné au net ; net entier si l’arrivée est dans moins de 7 jours.
+- [X] Créer `src/Discounts.php` et implémenter les remises longue durée et fidélité.
+- [X] Compter les séjours terminés : statut `CONFIRMEE`, départ ≤ date du jour, courriel sans tenir compte de la casse ni des espaces.
+- [X] Choisir la remise la plus forte ; en cas d’égalité, choisir la longue durée ; fidélité à 0 % en haute saison.
+- [X] Créer `src/Fees.php`.
+- [X] Implémenter la taxe : `2 000 × adultes × min(nuits, 7)`.
+- [X] Implémenter l’acompte : 30 % du net au millier supérieur, plafonné au net ; net entier si l’arrivée est dans moins de 7 jours.
 - [ ] Tester A à H, notamment C, D, D2, E, F, G et H.
 - [ ] Vérifier les réponses aux questions 3 et 4 et les cas limites dans `NOTES.md`.
 
@@ -203,17 +203,17 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 
 ## Fichiers par propriétaire
 
-| Fichier                                                                 | Propriétaire                           |
-| ----------------------------------------------------------------------- | --------------------------------------- |
-| `src/Money.php`                                                       | 3929                                    |
-| `src/Availability.php` | 3929 |
-| `src/StayValidator.php` | 4190 |
-| `src/Seasons.php`, `src/NightPrice.php` | 4190 |
-| `src/Discounts.php`, `src/Fees.php` | 3929 |
-| `src/Cancellation.php` | 3929 |
-| `src/Booking.php`, `concurrence.php` | 4190 |
-| `public/index.php`, zone `/devis`                                   | 4190 au niveau 1, puis 3929 au niveau 2 |
-| `public/index.php`, zone `/annuler/@id`                             | 3929                                    |
-| `public/index.php`, zone `/reserver`                                | 4190                                    |
-| `NOTES.md`                                                            | 3929 rédige, 4190 relit                |
-| journaux et journaux IA                                                 | chacun pour soi                         |
+| Fichier                                     | Propriétaire                           |
+| ------------------------------------------- | --------------------------------------- |
+| `src/Money.php`                           | 3929                                    |
+| `src/Availability.php`                    | 3929                                    |
+| `src/StayValidator.php`                   | 4190                                    |
+| `src/Seasons.php`, `src/NightPrice.php` | 4190                                    |
+| `src/Discounts.php`, `src/Fees.php`     | 3929                                    |
+| `src/Cancellation.php`                    | 3929                                    |
+| `src/Booking.php`, `concurrence.php`    | 4190                                    |
+| `public/index.php`, zone `/devis`       | 4190 au niveau 1, puis 3929 au niveau 2 |
+| `public/index.php`, zone `/annuler/@id` | 3929                                    |
+| `public/index.php`, zone `/reserver`    | 4190                                    |
+| `NOTES.md`                                | 3929 rédige, 4190 relit                |
+| journaux et journaux IA                     | chacun pour soi                         |
