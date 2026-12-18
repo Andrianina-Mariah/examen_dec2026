@@ -14,6 +14,12 @@
 | 4   | 18/12 14h03   | 2      | Séjour minimal (R7)                                      | f7d78ce        | 24 → 27 décembre 2027 : refus  | La boucle sur les nuits ne s'arrête pas à la première nuit de haute saison |
 | 5   | 18/12 13h56   | 2      | Remises, non-cumul, fidélité (R8 à R10)                | `3b5a8f1`    | Exemples C, D, D2, E             | Fidélité absente en haute saison, testée sur E                             |
 | 6   | 18/12 13h56   | 2      | Taxe et acompte (R11, R12)                                | `3b5a8f1`    | Exemples G et H                  | Acompte arrondi au millier supérieur                                         |
+| 7   | À faire        | 2      | Assemblage du devis niveau 2 (R7 à R12)                | —            | À faire avec le binôme           | Ajouter le séjour minimal, les remises, la taxe et l’acompte au devis       |
+| 8   | À faire        | 2      | Vérification des exemples A à H                        | —            | Exemples A, B, C, D, D2, E, F, G, H | À réaliser après l’assemblage du niveau 2                                  |
+| 9   | À faire        | 3      | Table de décision des pénalités (R13, R14)              | —            | Cas hors haute saison et haute saison | Seuils doublés en haute saison                                              |
+| 10  | À faire        | 3      | Calcul de la pénalité d’annulation                     | —            | Rakoto et les quatre cas haute saison | Utiliser la nuit d’arrivée pour déterminer la saison                       |
+| 11  | À faire        | 3      | Annulation logique et route `/annuler/@id`             | —            | Réservation inconnue ou déjà annulée | Modifier le statut, ne jamais supprimer la ligne                           |
+| 12  | À faire        | 3      | Essais d’annulation et réutilisation du bungalow       | —            | Annuler puis recréer la même réservation | À vérifier après le calcul du devis                                       |
 
 ## Relectures croisées
 
