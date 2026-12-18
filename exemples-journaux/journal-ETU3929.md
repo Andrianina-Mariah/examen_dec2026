@@ -16,16 +16,16 @@
 | 6   | 18/12 13h56   | 2      | Taxe et acompte (R11, R12)                                | `3b5a8f1`    | Exemples G et H                             | Acompte arrondi au millier supérieur                                         |
 | 7   | 18/12 15h13   | 2      | Assemblage du devis niveau 2 (R7 à R12)                  | 110ebb9        | À faire avec le binôme                    | Ajouter le séjour minimal, les remises, la taxe et l’acompte au devis       |
 | 8   | 18/12 15h13   | 2      | Vérification des exemples A à H                         | 110ebb9        | Exemples A, B, C, D, D2, E, F, G, H         | À réaliser après l’assemblage du niveau 2                                 |
-| 9   | 18/12 15h     | 3      | Table de décision des pénalités (R13, R14)             | —             | Cas hors haute saison et haute saison       | Seuils doublés en haute saison                                               |
-| 10  | 18/12 15h     | 3      | Calcul de la pénalité d’annulation                     | —             | Rakoto et les quatre cas haute saison       | Utiliser la nuit d’arrivée pour déterminer la saison                       |
-| 11  | 18/12 15h     | 3      | Annulation logique et route `/annuler/@id`              | —             | Réservation inconnue ou déjà annulée    | Modifier le statut, ne jamais supprimer la ligne                              |
-| 12  | 18/12 15h     | 3      | Essais d’annulation et réutilisation du bungalow        | —             | Annuler puis recréer la même réservation | À vérifier après le calcul du devis                                        |
+| 9   | 18/12 15h46   | 3      | Table de décision des pénalités (R13, R14)             | 06f71c3        | Cas hors haute saison et haute saison       | Seuils doublés en haute saison                                               |
+| 10  | 18/12 15h46   | 3      | Calcul de la pénalité d’annulation                     | 06f71c3        | Rakoto et les quatre cas haute saison       | Utiliser la nuit d’arrivée pour déterminer la saison                       |
+| 11  | 18/12 15h46   | 3      | Annulation logique et route `/annuler/@id`              | 06f71c3        | Réservation inconnue ou déjà annulée    | Modifier le statut, ne jamais supprimer la ligne                              |
+| 12  | 18/12 15h46   | 3      | Essais d’annulation et réutilisation du bungalow        | 06f71c3        | Annuler puis recréer la même réservation | À vérifier après le calcul du devis                                        |
 
 ## Relectures croisées
 
-| Niveau | Hash relu | Remarque faite à l'autre                                          | Suite donnée (hash) |
-| ------ | --------- | ------------------------------------------------------------------ | -------------------- |
-| 1      | 6ea79d5   | Le contrôle de date mélange lecture et règle métier : séparer | 6624683              |
+| Niveau | Hash relu | Remarque faite à l'autre                                                       | Suite donnée (hash) |
+| ------ | --------- | ------------------------------------------------------------------------------- | -------------------- |
+| 1      | 6ea79d5   | Le contrôle de date mélange lecture et règle métier : à decider ensemble  | 6624683              |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -33,4 +33,4 @@
 | ------ | -------------- | ------- |
 | 1      |                |         |
 | 2      | `niveau-2`   | 3b76020 |
-| 3      |                |         |
+| 3      | niveau-3       | d26796f |
