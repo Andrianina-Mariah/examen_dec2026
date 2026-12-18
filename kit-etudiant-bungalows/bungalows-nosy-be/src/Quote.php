@@ -79,7 +79,7 @@ final class Quote
                     $acompte = Fees::acompte($net, $demande['arrivee'], $jour);
 
                     $lignes = [
-                        ['Nombre de nuits', $nbNuits],
+                        ['Nombre de nuits', $nbNuits . ' nuits'],
                         ['Sous-total', $sousTotal],
                         ['Type de remise', $remise['type'] . ' (' . $remise['pourcentage'] . ' %)'],
                         ['Montant de la remise', $remise['montant']],
