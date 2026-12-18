@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\ValidationDates;
+use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -58,6 +59,24 @@ Flight::route('POST /devis', function (): void {
     $jour = jourDuFormulaire();
     $erreurs = ValidationDates::verifier($saisie['arrivee'], $saisie['depart'], $jour);
 
+    if ($erreurs === []) {
+        $requete = Base::ouvrir()->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $requete->execute(['id' => $saisie['id_bungalow']]);
+        $capacite = $requete->fetchColumn();
+
+        if ($capacite === false) {
+            $erreurs[] = 'Le bungalow sélectionné n’existe pas.';
+        } else {
+            $erreurs = ValidationSejour::verifier(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                (int) $capacite,
+                $saisie['arrivee'],
+                $saisie['depart']
+            );
+        }
+    }
+
     page([
         'saisie' => $saisie,
         'jour' => $jour,
@@ -68,7 +87,7 @@ Flight::route('POST /devis', function (): void {
             'reservable' => false,
         ],
         'message' => $erreurs === []
-            ? ['type' => 'ok', 'texte' => 'Les dates sont valides (R1).']
+            ? ['type' => 'ok', 'texte' => 'Les contrôles R1, R3 et R4 sont validés.']
             : null,
     ]);
 });
