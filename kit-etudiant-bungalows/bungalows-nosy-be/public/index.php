@@ -7,7 +7,6 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Quote;
 use Bungalows\Reservation;
-use Throwable;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -76,7 +75,7 @@ Flight::route('POST /reserver', function (): void {
 
     try {
         $enregistrement = Reservation::enregistrer(Base::ouvrir(), $saisie, $jour);
-    } catch (Throwable $erreur) {
+    } catch (\Throwable $erreur) {
         page([
             'saisie' => $saisie,
             'jour' => $jour,
