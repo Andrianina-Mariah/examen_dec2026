@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Cancellation;
+use Bungalows\NextFree;
 use Bungalows\Quote;
 use Bungalows\Reservation;
 
@@ -117,6 +118,23 @@ Flight::route('POST /annuler/@id', function ($id): void {
         'message' => $resultat['erreurs'] === []
             ? ['type' => 'ok', 'texte' => 'Réservation annulée.']
             : null,
+    ]);
+});
+
+Flight::route('POST /prochaine-arrivee', function (): void {
+    $demande = Flight::request()->data;
+    $idBungalow = (int) $demande->id_bungalow;
+    $nbNuits = (int) $demande->nb_nuits;
+    $debut = (string) $demande->debut;
+    $arrivee = NextFree::prochaineArrivee(Base::ouvrir(), $idBungalow, $nbNuits, $debut);
+
+    page([
+        'message' => [
+            'type' => $arrivee === null ? 'erreur' : 'ok',
+            'texte' => $arrivee === null
+                ? 'Aucune arrivée libre trouvée dans les 365 prochains jours.'
+                : "Prochaine arrivée libre : $arrivee pour $nbNuits nuit(s).",
+        ],
     ]);
 });
 
