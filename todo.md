@@ -45,7 +45,6 @@ Avant de cocher une tâche comme terminée, vérifier que le commit existe bien,
 
 - [ ] Copier `journal/modele-journal.md` vers son propre `journal/journal-ETUxxxx.md`.
 - [ ] Copier `journal/modele-journal-ia.md` vers son propre journal IA.
-- [ ] Créer `notes/draft-3929.md` ou `notes/draft-4190.md` avec les rubriques : cas limites, réponses aux questions, bogue instructif.
 - [ ] Commit puis push.
 
 ## 2. Niveau 1 — disponibilité et validation
@@ -56,13 +55,13 @@ Le TP demande que `/devis` refuse les demandes invalides (R1, R3, R4) et les bun
 
 D’après le journal 3929, ces tâches ont déjà été commencées ou réalisées :
 
-- [x] Compléter dans `notes/draft-3929.md` le tableau des quatre chevauchements et répondre à la question 1.
+- [ ] Compléter dans `NOTES.md` le tableau des quatre chevauchements et répondre à la question 1.
 - [x] Créer `src/Availability.php` et implémenter `compterConflits(...)` avec une seule requête SQL et des paramètres liés.
 - [x] Compter les réservations `CONFIRMEE` et les fermetures du bungalow ; ignorer une réservation si `$ignorerId` est fourni.
 - [x] Implémenter `estLibre(...)`, vrai uniquement si le nombre de conflits vaut zéro.
-- [x] Tester Ylang `14→16`, `13→15`, `12→16`, `16→18` et les fermetures de Vanille `2→4 mars`, `27 février→1er mars`, `8→10 mars`.
-- [x] Répondre à la question 2 dans `notes/draft-3929.md` et noter au moins un cas limite.
-- [ ] Vérifier que chaque tâche possède son vrai hash dans le journal et que le code passe encore les essais.
+- [ ] Tester dans l’application les cas du niveau 1 indiqués dans `tp-etudiant.md` : Ylang `14→16`, `13→15`, `12→16`, `16→18` et Vanille `2→4 mars`, `27 février→1er mars`, `8→10 mars`.
+- [ ] Répondre à la question 2 dans `NOTES.md` et noter au moins un cas limite.
+- [ ] Vérifier les essais du TP, puis inscrire le vrai hash du commit dans le journal.
 
 Règle : deux périodes se chevauchent si `arrivee1 < depart2` **et** `arrivee2 < depart1`. Une arrivée le jour du départ est autorisée.
 
@@ -79,7 +78,7 @@ D’après le journal 4190 :
 - [ ] Tester les huit premiers cas du TP.
 - [ ] Préparer la zone `/devis` dans `public/index.php` et afficher les erreurs ou « demande acceptable ».
 - [ ] Vérifier le cas `2027-02-30` avec `curl`, car un champ HTML date peut empêcher la saisie.
-- [ ] Vérifier que les tests et les hashes sont bien reportés dans le journal.
+- [ ] Vérifier les essais du TP et inscrire le vrai hash du commit dans le journal.
 
 ### 2.3 Assemblage du niveau 1 — à faire ensemble
 
@@ -122,7 +121,7 @@ D’après le journal 3929 :
 - [ ] Implémenter la taxe : `2 000 × adultes × min(nuits, 7)`.
 - [ ] Implémenter l’acompte : 30 % du net au millier supérieur, plafonné au net ; net entier si l’arrivée est dans moins de 7 jours.
 - [ ] Tester A à H, notamment C, D, D2, E, F, G et H.
-- [ ] Vérifier les réponses aux questions 3 et 4 et les cas limites dans `notes/draft-3929.md`.
+- [ ] Vérifier les réponses aux questions 3 et 4 et les cas limites dans `NOTES.md`.
 
 ### 3.3 Assemblage du niveau 2 — à faire ensemble
 
@@ -142,7 +141,7 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 
 ### 4.1 Tâches de ETU3929 — annulation (R13, R14)
 
-- [ ] Dans `notes/draft-3929.md`, construire la table des pénalités 0 %, 30 %, 70 %, 100 %, avec seuils doublés en haute saison.
+- [ ] Dans `NOTES.md`, construire la table des pénalités 0 %, 30 %, 70 %, 100 %, avec seuils doublés en haute saison.
 - [ ] Créer `src/Cancellation.php` avec `palierPourcentage`, `calculer`, `verifier` et `annuler`.
 - [ ] Utiliser uniquement la saison de la nuit d’arrivée ; calculer pénalité, remboursement et reste dû sur le net.
 - [ ] Refuser réservation inconnue, déjà annulée, ou annulation à la date du départ ou après.
@@ -150,7 +149,7 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 - [ ] Ajouter la route `/annuler/@id` dans sa zone uniquement.
 - [ ] Tester les trois cas Rakoto et les quatre cas haute saison du TP.
 - [ ] Vérifier qu’une réservation annulée ne bloque plus le bungalow.
-- [ ] Ajouter les réponses aux questions 5 et 6 et les cas limites.
+- [ ] Ajouter les réponses aux questions 5 et 6 et les cas limites dans `NOTES.md`.
 
 ### 4.2 Tâches de ETU4190 — réservation et concurrence (R15)
 
@@ -161,7 +160,7 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 - [ ] Ajouter la route `/reserver` dans sa zone ; refaire validation et calcul du devis avant `Booking`.
 - [ ] Créer `concurrence.php` : double réservation sans verrou, puis refus avec `BEGIN IMMEDIATE`.
 - [ ] Tester deux réservations identiques, annulation puis recréation, et une erreur suivie d’une nouvelle transaction.
-- [ ] Répondre à la question 7 et noter les cas limites dans `notes/draft-4190.md`.
+- [ ] Répondre à la question 7 et noter les cas limites dans `NOTES.md`.
 
 ### 4.3 Assemblage du niveau 3 — à faire ensemble
 
@@ -184,10 +183,8 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 
 ### 6.1 `NOTES.md`
 
-- [ ] Terminer les deux brouillons.
 - [ ] **3929 rédige** `NOTES.md` : noms, répartition, architecture, au moins cinq cas limites, table de décision, réponses 1 à 7 et un bogue instructif.
 - [ ] **4190 relit** `NOTES.md` ; 3929 corrige les remarques.
-- [ ] Supprimer `notes/` seulement après récupération de toutes les informations utiles.
 
 ### 6.2 Captures et journaux
 
@@ -209,12 +206,12 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 | Fichier                                                                 | Propriétaire                           |
 | ----------------------------------------------------------------------- | --------------------------------------- |
 | `src/Money.php`                                                       | 3929                                    |
-| `src/Availability.php`, `tests/availability-test.php`               | 3929                                    |
-| `src/StayValidator.php`, `tests/validation-test.php`                | 4190                                    |
-| `src/Seasons.php`, `src/NightPrice.php`, `tests/pricing-test.php` | 4190                                    |
-| `src/Discounts.php`, `src/Fees.php`, `tests/fees-test.php`        | 3929                                    |
-| `src/Cancellation.php`, `tests/cancellation-test.php`               | 3929                                    |
-| `src/Booking.php`, `concurrence.php`, `tests/booking-test.php`    | 4190                                    |
+| `src/Availability.php` | 3929 |
+| `src/StayValidator.php` | 4190 |
+| `src/Seasons.php`, `src/NightPrice.php` | 4190 |
+| `src/Discounts.php`, `src/Fees.php` | 3929 |
+| `src/Cancellation.php` | 3929 |
+| `src/Booking.php`, `concurrence.php` | 4190 |
 | `public/index.php`, zone `/devis`                                   | 4190 au niveau 1, puis 3929 au niveau 2 |
 | `public/index.php`, zone `/annuler/@id`                             | 3929                                    |
 | `public/index.php`, zone `/reserver`                                | 4190                                    |
