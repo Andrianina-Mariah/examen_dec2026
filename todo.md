@@ -56,12 +56,12 @@ Le TP demande que `/devis` refuse les demandes invalides (R1, R3, R4) et les bun
 
 D’après le journal 3929, ces tâches ont déjà été commencées ou réalisées :
 
-- [ ] Compléter dans `notes/draft-3929.md` le tableau des quatre chevauchements et répondre à la question 1.
-- [ ] Créer `src/Availability.php` et implémenter `compterConflits(...)` avec une seule requête SQL et des paramètres liés.
-- [ ] Compter les réservations `CONFIRMEE` et les fermetures du bungalow ; ignorer une réservation si `$ignorerId` est fourni.
-- [ ] Implémenter `estLibre(...)`, vrai uniquement si le nombre de conflits vaut zéro.
-- [ ] Tester Ylang `14→16`, `13→15`, `12→16`, `16→18` et les fermetures de Vanille `2→4 mars`, `27 février→1er mars`, `8→10 mars`.
-- [ ] Répondre à la question 2 dans `notes/draft-3929.md` et noter au moins un cas limite.
+- [x] Compléter dans `notes/draft-3929.md` le tableau des quatre chevauchements et répondre à la question 1.
+- [x] Créer `src/Availability.php` et implémenter `compterConflits(...)` avec une seule requête SQL et des paramètres liés.
+- [x] Compter les réservations `CONFIRMEE` et les fermetures du bungalow ; ignorer une réservation si `$ignorerId` est fourni.
+- [x] Implémenter `estLibre(...)`, vrai uniquement si le nombre de conflits vaut zéro.
+- [x] Tester Ylang `14→16`, `13→15`, `12→16`, `16→18` et les fermetures de Vanille `2→4 mars`, `27 février→1er mars`, `8→10 mars`.
+- [x] Répondre à la question 2 dans `notes/draft-3929.md` et noter au moins un cas limite.
 - [ ] Vérifier que chaque tâche possède son vrai hash dans le journal et que le code passe encore les essais.
 
 Règle : deux périodes se chevauchent si `arrivee1 < depart2` **et** `arrivee2 < depart1`. Une arrivée le jour du départ est autorisée.
