@@ -141,15 +141,15 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 
 ### 4.1 Tâches de ETU3929 — annulation (R13, R14)
 
-- [ ] Dans `NOTES.md`, construire la table des pénalités 0 %, 30 %, 70 %, 100 %, avec seuils doublés en haute saison.
-- [ ] Créer `src/Cancellation.php` avec `palierPourcentage`, `calculer`, `verifier` et `annuler`.
-- [ ] Utiliser uniquement la saison de la nuit d’arrivée ; calculer pénalité, remboursement et reste dû sur le net.
-- [ ] Refuser réservation inconnue, déjà annulée, ou annulation à la date du départ ou après.
-- [ ] Faire une annulation logique par `UPDATE`, jamais `DELETE`.
-- [ ] Ajouter la route `/annuler/@id` dans sa zone uniquement.
-- [ ] Tester les trois cas Rakoto et les quatre cas haute saison du TP.
-- [ ] Vérifier qu’une réservation annulée ne bloque plus le bungalow.
-- [ ] Ajouter les réponses aux questions 5 et 6 et les cas limites dans `NOTES.md`.
+- [X] Dans `NOTES.md`, construire la table des pénalités 0 %, 30 %, 70 %, 100 %, avec seuils doublés en haute saison.
+- [X] Créer `src/Cancellation.php` avec `palierPourcentage`, `calculer`, `verifier` et `annuler`.
+- [X] Utiliser uniquement la saison de la nuit d’arrivée ; calculer pénalité, remboursement et reste dû sur le net.
+- [X] Refuser réservation inconnue, déjà annulée, ou annulation à la date du départ ou après.
+- [X] Faire une annulation logique par `UPDATE`, jamais `DELETE`.
+- [X] Ajouter la route `/annuler/@id` dans sa zone uniquement.
+- [X] Tester les trois cas Rakoto et les quatre cas haute saison du TP.
+- [X] Vérifier qu’une réservation annulée ne bloque plus le bungalow.
+- [X] Ajouter les réponses aux questions 5 et 6 et les cas limites dans `NOTES.md`.
 
 ### 4.2 Tâches de ETU4190 — réservation et concurrence (R15)
 
