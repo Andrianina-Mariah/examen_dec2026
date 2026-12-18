@@ -13,8 +13,8 @@
 | 3   | 18/12 13h37   | 1      | Route `POST /devis`, affichage des refus     | `398a978`    | 15 essais du niveau 1                            | Tous réussis sauf la date invalide, testée avec `curl` |
 | 4   | 18/12 14h30   | 2      | Saison de chaque nuit (R5)                     | `e1cbacb`    | 1er mai, 14 juillet, 15 décembre                | Haute saison de fin d'année : `ou`, pas `et`          |
 | 5   | 18/12 14h40   | 2      | Prix d'une nuit, week-end, arrondi entier (R6) | `baebe4c`    | Vanille vendredi 5 février : 216 000            | Calcul en entiers, plus de `float`                       |
-| 6   | À faire      | 3      | Réservation protégée par transaction (R15)  | —             | Deux demandes simultanées                       | `BEGIN IMMEDIATE`, disponibilité et insertion ensemble  |
-| 7   | À faire      | 3      | Route `POST /reserver`                       | —             | Réservation puis double réservation            | Refaire validation et calcul du devis                      |
+| 6   | 18/12 15h05   | 3      | Réservation protégée par transaction (R15)  | `90dea18`    | Deux demandes simultanées                       | `BEGIN IMMEDIATE`, disponibilité et insertion ensemble  |
+| 7   | 18/12 15h05   | 3      | Route `POST /reserver`                       | `90dea18`    | Réservation puis double réservation            | Refaire validation et calcul du devis                      |
 | 8   | À faire      | 3      | Preuve de concurrence                          | —             | `concurrence.php`                              | Comparer le comportement sans verrou et avec verrou        |
 | 9   | À faire      | 3      | Essais de réservation et de rollback          | —             | Double réservation, annulation puis recréation | Vérifier qu’une nouvelle transaction peut démarrer      |
 
