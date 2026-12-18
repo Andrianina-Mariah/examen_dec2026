@@ -14,15 +14,15 @@ Pour repartir de zéro : supprimer ce fichier.
 
 ## Contenu
 
-| Fichier | Rôle |
-|---|---|
-| `public/index.php` | Routes Flight : seule la page d'accueil existe |
-| `app/views/accueil.php` | Page unique |
-| `src/Base.php` | Connexion SQLite |
-| `src/Dates.php` | Petits outils de dates |
-| `schema.sql`, `seed.sql` | Tables et données de démonstration |
-| `NOTES.md` | Notes du binôme, à compléter |
-| `journal/modele-journal.md` | Modèle du journal de bord individuel : à copier en `journal/journal-ETU<numéro>.md` |
+| Fichier                          | Rôle                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `public/index.php`             | Routes Flight : seule la page d'accueil existe                                                      |
+| `app/views/accueil.php`        | Page unique                                                                                         |
+| `src/Base.php`                 | Connexion SQLite                                                                                    |
+| `src/Dates.php`                | Petits outils de dates                                                                              |
+| `schema.sql`, `seed.sql`     | Tables et données de démonstration                                                                |
+| `NOTES.md`                     | Notes du binôme, à compléter                                                                     |
+| `journal/modele-journal.md`    | Modèle du journal de bord individuel : à copier en `journal/journal-ETU<numéro>.md`            |
 | `journal/modele-journal-ia.md` | Modèle du journal d'usage de l'IA individuel : à copier en `journal/journal-ia-ETU<numéro>.md` |
 
 ## Dépôt public
