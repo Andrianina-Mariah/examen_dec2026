@@ -58,6 +58,12 @@ src/ValidationSejour.php   contrôle la durée maximale, le nombre d'adultes et 
 3. À nombre de jours égal, la haute saison est plus sévère car les seuils sont doublés : une annulation 13 jours avant l'arrivée vaut 30 % hors haute saison, mais 70 % en haute saison.
 4. Supprimer une réservation ferait perdre l'historique du client, la somme versée, la pénalité et la date d'annulation. L'annulation doit donc être logique avec le statut `ANNULEE`.
 
+### Question bonus — Déclencheur et transaction
+
+Non, le déclencheur ne rend pas `BEGIN IMMEDIATE` inutile. Le déclencheur protège la base au moment de l'insertion, y compris lorsqu'un `INSERT` vient d'un autre programme. `BEGIN IMMEDIATE` protège le parcours de réservation de l'application : il prend le verrou d'écriture avant le contrôle de disponibilité, puis garde ensemble ce contrôle et l'insertion dans la transaction. Le déclencheur vérifie seulement le chevauchement entre réservations confirmées; il ne remplace pas les autres contrôles du séjour, comme les fermetures ou la capacité. Les deux protections ont donc des rôles complémentaires.
+
+La démonstration avec deux `INSERT` SQL directs est dans `essai-bonus-declencheur.php` et s'exécute avec `php essai-bonus-declencheur.php` depuis le dossier du projet. Le premier INSERT est accepté; le second, qui chevauche le premier, est refusé avec `CHEVAUCHEMENT`.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
