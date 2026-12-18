@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Availability;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationSejour;
 
@@ -60,7 +61,8 @@ Flight::route('POST /devis', function (): void {
     $erreurs = ValidationDates::verifier($saisie['arrivee'], $saisie['depart'], $jour);
 
     if ($erreurs === []) {
-        $requete = Base::ouvrir()->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $db = Base::ouvrir();
+        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
         $requete->execute(['id' => $saisie['id_bungalow']]);
         $capacite = $requete->fetchColumn();
 
@@ -75,6 +77,15 @@ Flight::route('POST /devis', function (): void {
                 $saisie['depart']
             );
         }
+
+        if ($erreurs === [] && !Availability::estLibre(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        )) {
+            $erreurs[] = 'Le bungalow est occupé ou fermé pour au moins une nuit du séjour.';
+        }
     }
 
     page([
@@ -87,7 +98,7 @@ Flight::route('POST /devis', function (): void {
             'reservable' => false,
         ],
         'message' => $erreurs === []
-            ? ['type' => 'ok', 'texte' => 'Les contrôles R1, R3 et R4 sont validés.']
+            ? ['type' => 'ok', 'texte' => 'Demande acceptable.']
             : null,
     ]);
 });

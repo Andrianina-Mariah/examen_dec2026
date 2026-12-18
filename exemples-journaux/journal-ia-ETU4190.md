@@ -13,6 +13,7 @@
 | 3   | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité                     | Modifiée                                 | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé           | `3b5a8f1`    |
 | 4   | 12h03 | Copilot SDK (modèle non indiqué) | Aide progressive pour la validation des dates (R1) | Gardée (explications et proposition de validation) | Validation R1 intégrée à la route de devis; date simulée transmise en paramètre | `php -l`; essais date impossible, format, arrivée passée/aujourd’hui, départ égal/avant; vérification HTTP | `ca4936e` |
 | 5   | 12h21 | Copilot SDK (modèle non indiqué) | Continuer avec les contrôles de capacité et de durée (R3, R4) | Gardée (aide à l’implémentation) | Contrôles de durée maximale, adulte minimum et capacité intégrés au devis; enfants comptés par groupes de deux | `php -l`; Ylang 2+1, Vanille 2+4, 30/31 nuits, absence d’adulte, refus cumulés et date invalide seule | `98b99da` |
+| 6   | 13h27 | Copilot SDK (modèle non indiqué) | Relier la vérification de disponibilité R2 existante à la route `/devis` | Gardée (explication et commandes d’essai proposées) | La route utilise `Availability` après les validations R1, R3 et R4; les commandes des 15 essais sont à exécuter | Je n’ai pas exécuté les 15 essais; ils restent à faire avec les commandes fournies | — (à renseigner après commit) |
 
 ## Bilan personnel
 
