@@ -176,7 +176,7 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 
 ## 5. Bonus facultatifs
 
-- [ ] **3929 — prochaine arrivée libre** : créer `src/NextFree.php`, chercher sur 365 jours avec `Availability::estLibre` et afficher le résultat.
+- [X] **3929 — prochaine arrivée libre** : créer `src/NextFree.php`, chercher sur 365 jours avec `Availability::estLibre` et afficher le résultat.
 - [ ] **4190 — déclencheur SQL** : créer `bonus-declencheur.sql`, refuser les chevauchements avec `CHEVAUCHEMENT`, puis répondre à la question bonus.
 
 ## 6. Finalisation et livraison
