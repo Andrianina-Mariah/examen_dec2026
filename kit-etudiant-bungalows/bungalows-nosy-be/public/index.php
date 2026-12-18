@@ -5,7 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-use Bungalows\QuoteService;
+use Bungalows\Quote;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,42 +57,47 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
-    $db = Base::ouvrir();
-    $erreurs = QuoteService::controler($db, $saisie, $jour);
-    $devis = $erreurs === [] ? QuoteService::calculerDevis($db, $saisie, $jour) : null;
-
-    $lignes = [];
-    $detail = [];
-    if ($devis !== null) {
-        $lignes = [
-            ['Nombre de nuits', $devis['nuits'] . ' nuits'],
-            ['Sous-total', $devis['sous_total']],
-            ['Remise ' . $devis['remise_type'] . ' (' . $devis['remise_pourcentage'] . ' %)', $devis['remise']],
-            ['Net', $devis['net']],
-            ['Taxe de séjour', $devis['taxe']],
-            ['Total', $devis['total']],
-            ['Acompte', $devis['acompte']],
-        ];
-        $detail = $devis['detail'];
-    }
+    $devis = Quote::calculer(Base::ouvrir(), $saisie, $jour);
 
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'resultat' => [
-            'erreurs' => $erreurs,
-            'lignes' => $lignes,
-            'detail' => $detail,
-            'reservable' => $devis !== null,
-        ],
-        'message' => $erreurs === []
+        'resultat' => $devis,
+        'message' => $devis['erreurs'] === []
             ? ['type' => 'ok', 'texte' => 'Demande acceptable.']
             : null,
     ]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    try {
+        $enregistrement = Reservation::enregistrer(Base::ouvrir(), $saisie, $jour);
+    } catch (\Throwable $erreur) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => null,
+            'message' => ['type' => 'erreur', 'texte' => 'La réservation n’a pas pu être enregistrée. Réessayez.'],
+        ]);
+        return;
+    }
+
+    $devis = $enregistrement['devis'];
+    $devis['reservable'] = false;
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => $devis,
+        'message' => $enregistrement['id'] === null
+            ? null
+            : ['type' => 'ok', 'texte' => 'Réservation confirmée, numéro ' . $enregistrement['id'] . '.'],
+    ]);
+});
+
+// À AJOUTER PLUS TARD (voir tp-etudiant.md) :
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
