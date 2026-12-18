@@ -163,12 +163,12 @@ Les seuils en jours de la colonne « haute saison » sont ceux écrits entre par
 
 Avant de coder, complétez ce tableau à la main :
 
-| Période 1       | Période 2       | Chevauchement ? |
-| ---------------- | ---------------- | --------------- |
-| 10 → 14 janvier | 14 → 16 janvier |                 |
-| 10 → 14 janvier | 13 → 15 janvier |                 |
-| 10 → 20 janvier | 12 → 13 janvier |                 |
-| 10 → 12 janvier | 10 → 12 janvier |                 |
+| Période 1       | Période 2       | Chevauchement ?                                    |
+| ---------------- | ---------------- | -------------------------------------------------- |
+| 10 → 14 janvier | 14 → 16 janvier | Non                                                |
+| 10 → 14 janvier | 13 → 15 janvier | Oui: nuits du 13 janvier si même bungalow         |
+| 10 → 20 janvier | 12 → 13 janvier | Oui: nuits du 12 janvier si même bungalow         |
+| 10 → 12 janvier | 10 → 12 janvier | Oui: nuits du 10 et 11  janvier si même bungalow |
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
 
