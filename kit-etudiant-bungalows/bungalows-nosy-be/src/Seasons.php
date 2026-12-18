@@ -5,6 +5,27 @@ namespace Bungalows;
 
 final class Seasons
 {
+    /**
+     * Donne la saison et son coefficient pour la nuit indiquée.
+     *
+     * @return array{nom: string, pourcentage: int}
+     */
+    public static function saison(string $nuit): array
+    {
+        $moisJour = substr($nuit, 5);
+
+        if (self::estHauteSaison($nuit)) {
+            return ['nom' => 'haute', 'pourcentage' => 150];
+        }
+
+        if (($moisJour >= '05-01' && $moisJour <= '07-14')
+            || ($moisJour >= '09-16' && $moisJour <= '11-30')) {
+            return ['nom' => 'moyenne', 'pourcentage' => 120];
+        }
+
+        return ['nom' => 'basse', 'pourcentage' => 100];
+    }
+
     /** Retourne la durée minimale imposée par les nuits du séjour. */
     public static function sejourMinimal(string $arrivee, string $depart): int
     {
