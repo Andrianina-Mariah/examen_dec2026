@@ -103,7 +103,6 @@ D’après le journal 4190 :
 
 - [ ] Créer `src/Seasons.php` avec `coefficientDeLaNuit`, `estHauteSaison` et `contientHauteSaison`.
 - [ ] Vérifier les dates : 15 juillet, 15 décembre, 5 janvier, 6 janvier et 14 décembre.
-- [ ] Implémenter `sejourMinimal` et `verifierSejourMinimal` en testant toutes les nuits.
 - [ ] Créer `src/NightPrice.php` avec `estWeekEnd`, `prixDeLaNuit`, `detail` et `sousTotal`.
 - [ ] Utiliser `Money::arrondir`, sans `float`.
 - [ ] Vérifier Vanille : jeudi 4 février = 180 000, vendredi 5 février = 216 000, vendredi 16 juillet = 324 000.
@@ -120,6 +119,7 @@ D’après le journal 3929 :
 - [X] Créer `src/Fees.php`.
 - [X] Implémenter la taxe : `2 000 × adultes × min(nuits, 7)`.
 - [X] Implémenter l’acompte : 30 % du net au millier supérieur, plafonné au net ; net entier si l’arrivée est dans moins de 7 jours.
+- [X] **N°4 —** Implémenter `Seasons::sejourMinimal` et `verifierSejourMinimal` en testant toutes les nuits.
 - [ ] Tester A à H, notamment C, D, D2, E, F, G et H.
 - [ ] Vérifier les réponses aux questions 3 et 4 et les cas limites dans `NOTES.md`.
 
@@ -208,7 +208,8 @@ Résultat attendu : tous les montants A à H du TP sont identiques.
 | `src/Money.php`                           | 3929                                    |
 | `src/Availability.php`                    | 3929                                    |
 | `src/StayValidator.php`                   | 4190                                    |
-| `src/Seasons.php`, `src/NightPrice.php` | 4190                                    |
+| `src/Seasons.php` : séjour minimal R7 | 3929 |
+| `src/Seasons.php`, `src/NightPrice.php` : saisons et prix | 4190 |
 | `src/Discounts.php`, `src/Fees.php`     | 3929                                    |
 | `src/Cancellation.php`                    | 3929                                    |
 | `src/Booking.php`, `concurrence.php`    | 4190                                    |
