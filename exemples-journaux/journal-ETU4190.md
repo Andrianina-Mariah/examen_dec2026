@@ -16,14 +16,13 @@
 | 6   | 18/12 15h05   | 3      | Réservation protégée par transaction (R15)  | `90dea18`    | Deux demandes simultanées                       | `BEGIN IMMEDIATE`, disponibilité et insertion ensemble  |
 | 7   | 18/12 15h05   | 3      | Route `POST /reserver`                       | `90dea18`    | Réservation puis double réservation            | Refaire validation et calcul du devis                      |
 | 8   | 18/12 15h28   | 3      | Preuve de concurrence                          | `9143bf5`    | `concurrence.php`                              | Comparer le comportement sans verrou et avec verrou        |
-| 9   | À faire      | 3      | Essais de réservation et de rollback          | —             | Double réservation, annulation puis recréation | Vérifier qu’une nouvelle transaction peut démarrer      |
+| 9   | 18/12 15h43   | 3      | Essais de réservation et de rollback          | `50922c5`    | Double réservation, annulation puis recréation | Vérifier qu’une nouvelle transaction peut démarrer      |
 
 ## Relectures croisées
 
-| Niveau | Hash relu   | Remarque faite à l'autre                                                 | Suite donnée (hash) |
-| ------ | ----------- | ------------------------------------------------------------------------- | -------------------- |
-| 1      | `b73c0d8` | La requête compte deux fois les fermetures qui touchent une réservation | `7d8e3f4`          |
-| 2      | `3b5a8f1` | Le pourcentage de fidélité est écrit en dur à deux endroits           | `f6e07c3`          |
+| Niveau | Hash relu   | Remarque faite à l'autre                                                                                                       | Suite donnée (hash) |
+| ------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 1      | `06f71c3` | La date simulée n’est pas validée avant son utilisation ; une date invalide peut provoquer une erreur pendant l’annulation. | `4646194`          |
 
 ## Étiquettes de fin de niveau posées par moi
 
