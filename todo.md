@@ -30,15 +30,15 @@ Avant de cocher une tâche comme terminée, vérifier que le commit existe bien,
 
 ### 1.1 Dépôt et installation
 
-- [ ] 4190 ou 3929 crée un dépôt public vide et ajoute l’autre comme collaborateur.
-- [ ] Importer le kit, faire `composer install`, initialiser Git et pousser le commit `Projet de départ`.
+- [X] 4190 ou 3929 crée un dépôt public vide et ajoute l’autre comme collaborateur.
+- [X] Importer le kit, faire `composer install`, initialiser Git et pousser le commit `Projet de départ`.
 - [ ] L’autre clone le dépôt, fait `composer install` et vérifie `php -S localhost:8000 -t public`.
 - [ ] Vérifier que le dépôt est visible en navigation privée.
 
 ### 1.2 Outils communs — propriétaire : 3929
 
-- [ ] Créer `src/Money.php` avec `arrondir(...)` et `pourcentageAuMilleSuperieur(...)`.
-- [ ] Tester l’arrondi au plus proche, avec `0,5` vers le haut, et l’arrondi au millier supérieur.
+- [X] Créer `src/Money.php` avec `arrondir(...)` et `pourcentageAuMilleSuperieur(...)`.
+- [X] Tester l’arrondi au plus proche, avec `0,5` vers le haut, et l’arrondi au millier supérieur.
 - [ ] Commit puis push.
 
 ### 1.3 Journaux et brouillons — chacun pour soi
