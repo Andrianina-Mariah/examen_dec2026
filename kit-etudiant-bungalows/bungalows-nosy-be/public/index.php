@@ -6,6 +6,8 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Availability;
+use Bungalows\Dates;
+use Bungalows\Seasons;
 use Bungalows\ValidationDates;
 use Bungalows\ValidationSejour;
 
@@ -15,7 +17,7 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
  * Affiche la page. Variables transmises à la vue (toutes facultatives) :
  *   saisie    : tableau des champs du formulaire, pour les réafficher
  *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
+ *                'detail' => [[nuit, saison, prix], ...], 'reservable' => true|false]
  *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
  */
 function page(array $extra = []): void
@@ -59,20 +61,23 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
     $erreurs = ValidationDates::verifier($saisie['arrivee'], $saisie['depart'], $jour);
+    $prixBase = null;
+    $detail = [];
 
     if ($erreurs === []) {
         $db = Base::ouvrir();
-        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
         $requete->execute(['id' => $saisie['id_bungalow']]);
-        $capacite = $requete->fetchColumn();
+        $bungalow = $requete->fetch();
 
-        if ($capacite === false) {
+        if ($bungalow === false) {
             $erreurs[] = 'Le bungalow sélectionné n’existe pas.';
         } else {
+            $prixBase = (int) $bungalow['prix_base'];
             $erreurs = ValidationSejour::verifier(
                 $saisie['adultes'],
                 $saisie['enfants'],
-                (int) $capacite,
+                (int) $bungalow['capacite'],
                 $saisie['arrivee'],
                 $saisie['depart']
             );
@@ -86,6 +91,17 @@ Flight::route('POST /devis', function (): void {
         )) {
             $erreurs[] = 'Le bungalow est occupé ou fermé pour au moins une nuit du séjour.';
         }
+
+        if ($erreurs === [] && $prixBase !== null) {
+            foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
+                $saison = Seasons::saison($nuit);
+                $detail[] = [
+                    $nuit,
+                    ucfirst($saison['nom']) . ' (' . $saison['pourcentage'] . ' %)',
+                    Seasons::prixNuit($prixBase, $nuit),
+                ];
+            }
+        }
     }
 
     page([
@@ -94,7 +110,7 @@ Flight::route('POST /devis', function (): void {
         'resultat' => [
             'erreurs' => $erreurs,
             'lignes' => [],
-            'detail' => [],
+            'detail' => $detail,
             'reservable' => false,
         ],
         'message' => $erreurs === []

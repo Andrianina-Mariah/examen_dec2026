@@ -26,6 +26,24 @@ final class Seasons
         return ['nom' => 'basse', 'pourcentage' => 100];
     }
 
+    /** Calcule le prix d'une nuit, avec saison et majoration du vendredi/samedi. */
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            throw new \InvalidArgumentException('La nuit doit être une date valide au format AAAA-MM-JJ.');
+        }
+
+        $pourcentageWeekend = in_array((int) $date->format('N'), [5, 6], true) ? 120 : 100;
+        $pourcentageSaison = self::saison($nuit)['pourcentage'];
+
+        return Money::arrondir(
+            $prixBase,
+            $pourcentageSaison * $pourcentageWeekend,
+            10_000
+        );
+    }
+
     /** Retourne la durée minimale imposée par les nuits du séjour. */
     public static function sejourMinimal(string $arrivee, string $depart): int
     {
