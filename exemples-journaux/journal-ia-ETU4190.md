@@ -11,6 +11,8 @@
 | 1   | 10h50 | Assistant X, modèle Y | Différence entre `BEGIN` et `BEGIN IMMEDIATE` en SQLite | Gardée (explication)                     | Aucune, réécrit à ma façon dans `NOTES.md`                | Essai à la main avec deux connexions        | `4e1f9a2`    |
 | 2   | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis                              | **Rejetée**                        | Code à base de nombres à virgule : réécrit en entiers       | Vanille vendredi 5 février : 216 000 Ar     | `18f7a5d`    |
 | 3   | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité                     | Modifiée                                 | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé           | `3b5a8f1`    |
+| 4   | 12h03 | Copilot SDK (modèle non indiqué) | Aide progressive pour la validation des dates (R1) | Gardée (explications et proposition de validation) | Validation R1 intégrée à la route de devis; date simulée transmise en paramètre | `php -l`; essais date impossible, format, arrivée passée/aujourd’hui, départ égal/avant; vérification HTTP | `ca4936e` |
+| 5   | 12h21 | Copilot SDK (modèle non indiqué) | Continuer avec les contrôles de capacité et de durée (R3, R4) | Gardée (aide à l’implémentation) | Contrôles de durée maximale, adulte minimum et capacité intégrés au devis; enfants comptés par groupes de deux | `php -l`; Ylang 2+1, Vanille 2+4, 30/31 nuits, absence d’adulte, refus cumulés et date invalide seule | `98b99da` |
 
 ## Bilan personnel
 
